@@ -1,5 +1,5 @@
 import React from 'react';
-import resumePdf from '../Resume/Jitendra-Kumar-Ghadei-Resume.pdf';
+import resumePdf from '../Resume/Jitendra_Kumar_Ghadei_Resume.pdf';
 
 const paths = {
   arrow: <><path d="M5 12h14M12 5l7 7-7 7" /></>,
