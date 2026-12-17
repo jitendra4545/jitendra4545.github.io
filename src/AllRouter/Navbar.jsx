@@ -1,111 +1,92 @@
-import React, { useState, useEffect } from 'react'
-import { Link as Think } from '@chakra-ui/react'
-import { HashLink as Link } from 'react-router-hash-link'
-import {
-  Box, Button, Heading, TabList, Tabs, Tab, useMediaQuery,
-  useDisclosure,
-  Drawer,
-  DrawerCloseButton,
-  DrawerBody,
-  DrawerContent, DrawerOverlay,
-  DrawerHeader,
-  Grid,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  // Link
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Icon, ResumeLink } from '../components/PortfolioUI';
 
+const navigation = [
+  ['Home', 'home'], ['About', 'about'], ['Skills', 'skill'],
+  ['Projects', 'project'], ['Contact', 'contact'],
+];
 
-} from '@chakra-ui/react'
-import Resume from '../Resume/Jitendra-Kumar-Ghadei-Resume.pdf'
-import AnchorLink from "react-anchor-link-smooth-scroll";
-import { HamburgerIcon } from '@chakra-ui/icons'
+function Navbar({ theme, onToggleTheme }) {
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const header = useRef(null);
+  const menuButton = useRef(null);
 
-function Navbar() {
-  const [isSmall] = useMediaQuery('(min-width: 780px)')
-  const { isOpen, onOpen, onClose } = useDisclosure()
-  const [isscroll, setisscroll] = useState(false);
-  const btnRef = React.useRef()
-
-  function isScrolling() {
-    if (window.scrollY > 80) {
-      setisscroll(true);
-    } else {
-      setisscroll(false);
-    }
-  }
   useEffect(() => {
-    window.addEventListener("scroll", isScrolling);
+    let frame = null;
+    function update() {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (header.current) header.current.style.setProperty('--scroll-progress', String(progress));
+        const currentRoute = location.pathname.slice(1);
+        let active = navigation.some(([, id]) => id === currentRoute) ? currentRoute : 'home';
+        const offset = (header.current?.offsetHeight || 76) + 40;
+        navigation.forEach(([, id]) => {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= offset) active = id;
+        });
+        if (max > 0 && window.scrollY >= max - 4 && document.getElementById('contact')) active = 'contact';
+        setActiveSection(active);
+      });
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     return () => {
-      window.removeEventListener("scroll");
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [location.pathname]);
 
-  const handleOpen = () => {
-    window.open(`https://drive.google.com/file/d/1XzPt59GbCmh5TxvAM5eEjxSHSyYT6Xdb/view?usp=sharing`)
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
+  function sectionHref(id) {
+    // GitHub Pages is hosted at the root of this user site. On the landing page
+    // use native fragment navigation; on the existing routes return to the root.
+    return location.pathname === '/' ? `#${id}` : `/#${id}`;
   }
+  function closeMenu() { setMenuOpen(false); }
 
   return (
-
-    <Box bg={isscroll ? "blue" : 'white'} zIndex='1000' position='sticky' top='0px' padding={{ base: '15px 30px', md: '15px 40px', lg: '10px 90px' }} boxShadow='rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, skyblue 0px 4px 6px -2px;' justifyContent='space-between' display='flex'>
-
-      <Box >
-        <Link smooth to="#home"><Heading fontStyle='italic' color={isscroll ? 'white' : "blue"}>Jitendra</Heading> </Link>
-      </Box>
-      {
-        isSmall ?
-          //height='10vh' boxShadow=' rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;'
-          <Box  >
-            <Tabs color={'blue'} variant='solid-rounded'>
-              <TabList gap='3' >
-
-                <Link smooth to="#home"><Tab color={isscroll ? 'white' : "#02054B"} >Home</Tab></Link>
-                <Link smooth to='#about'><Tab color={isscroll ? 'white' : "#02054B"} >About</Tab></Link>
-                <Link smooth to='#skill'><Tab color={isscroll ? 'white' : "#02054B"} >Skills</Tab></Link>
-                <Link smooth to='#project'><Tab color={isscroll ? 'white' : "#02054B"} >Projects</Tab></Link>
-                <Link smooth to='#contact'><Tab color={isscroll ? 'white' : "#02054B"} >Contact</Tab></Link>
-                <Think onClick={handleOpen} href={Resume} download   ><Tab color={isscroll ? 'white' : "#02054B"}>Resume</Tab></Think>
-              </TabList>
-            </Tabs>
-          </Box>
-
-          :
-
-          <Box  >
-            <Menu >
-              <MenuButton
-                px={4}
-                py={2}
-                transition='all 0.2s'
-                borderRadius='md'
-                borderWidth='1px'
-                background={isscroll ? 'white' : "blue"}
-                _hover={{ bg: 'gray.400' }}
-                _expanded={{ bg: 'blue.400' }}
-                _focus={{ boxShadow: 'outline' }}
-              >
-                <HamburgerIcon />
-              </MenuButton>
-              <MenuList fontSize='20px' fontWeight={'bold'} backgroundColor={'blue'}>
-                <Link smooth to="#home"><MenuItem _focus={{ background: 'blue', color: "white" }}  >Home</MenuItem></Link>
-                <Link smooth to='#about'> <MenuItem _focus={{ background: 'blue', color: "white" }}>About</MenuItem></Link>
-
-                <Link smooth to='#skill'> <MenuItem _focus={{ background: 'blue', color: "white" }}>Skills</MenuItem></Link>
-                <Link smooth to='#project'> <MenuItem _focus={{ background: 'blue', color: "white" }}>Projects</MenuItem></Link>
-                <Link smooth to='#contact'> <MenuItem _focus={{ background: 'blue', color: "white" }}>Contact</MenuItem></Link>
-                <a href='https://drive.google.com/file/d/1iNwUQuC_PVgLBdaPtoDm5-mXL5VRd2Kf/view?usp=sharing'> <MenuItem _focus={{ background: 'blue', color: "white" }}>Resume</MenuItem></a>
-              </MenuList>
-            </Menu>
-
-          </Box>
-      }
-
-
-    </Box>
-  )
+    <header className="site-header" ref={header}>
+      <div className="shell header-inner">
+        <a className="brand" href={sectionHref('home')} onClick={closeMenu} aria-label="Jitendra Kumar Ghadei - home">
+          <span className="brand-mark">JG<span>.</span></span>
+          <span className="brand-text">Jitendra <small>Kumar Ghadei</small></span>
+        </a>
+        <nav id="site-nav" aria-label="Main navigation" className={menuOpen ? 'nav open' : 'nav'}>
+          {navigation.map(([label, id]) => (
+            <a key={id} href={sectionHref(id)} onClick={closeMenu} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
+          ))}
+          <ResumeLink className="button nav-resume" onClick={closeMenu} />
+        </nav>
+        <div className="header-actions">
+          <button className="icon-button" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={onToggleTheme}>
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} />
+          </button>
+          <button className="icon-button menu-button" type="button" ref={menuButton} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(value => !value)}>
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
 }
 
-export default Navbar
-
-
+export default Navbar;

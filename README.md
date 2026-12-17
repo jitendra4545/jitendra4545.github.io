@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Jitendra Kumar Ghadei - Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My portfolio presents my backend and full-stack development experience, skills, education, and selected projects.
 
-## Available Scripts
+Live site: https://jitendra4545.github.io/
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+This repository uses its existing Create React App (React 18) setup.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm ci --legacy-peer-deps
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open http://localhost:3000. No API keys or backend service are needed.
 
-### `npm test`
+## Build and test
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm test -- --watchAll=false
+npm run build
+```
 
-### `npm run build`
+The production files are generated in `build/`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Deploy to GitHub Pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The original `homepage`, `predeploy` and `deploy` values have been retained. Keep your existing GitHub Pages publishing source and Git remote. This update does not introduce a new GitHub Actions workflow or require changing the Pages settings.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+From your existing Git clone, copy the contents of the updated project directory into the repository (keep its `.git` directory), review the changes with `git status` and run the local checks above. Commit and push to the source branch you already use. The uploaded repository's local branch was `master`.
 
-### `npm run eject`
+If you already publish using the existing `gh-pages` script, deploy in the same way:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run deploy
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`predeploy` automatically builds the site, and `deploy` publishes `build/` using `gh-pages`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The uploaded `package.json` and lockfile did not declare the `gh-pages` package. If your current local deployment command already works, nothing needs to change. If it fails because `gh-pages` is unavailable, install it in your repository first:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install --save-dev gh-pages --legacy-peer-deps
+npm run deploy
+```
 
-## Learn More
+Commit the dependency and lockfile changes if you install that package. Do not switch your Pages source just to use this update. If your repository is published by an existing workflow or other process, continue using that process rather than deploying a second way.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The landing page uses the original section IDs and root-site fragment links, which do not require a server-side rewrite. The original BrowserRouter configuration and standalone route declarations remain intact; GitHub Pages does not automatically support direct requests for arbitrary SPA routes. Use the root page and its section links on the published site.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Update content
 
-### Code Splitting
+- `src/content.js`: contact details, experience, skills, selected projects and education.
+- `src/Resume/Jitendra-Kumar-Ghadei-Resume.pdf`: downloadable resume used by both resume buttons.
+- `src/AllRouter/Navbar.jsx`: navigation, mobile menu and scroll progress.
+- `src/components/`: homepage and content sections.
+- `src/components/PortfolioUI.jsx`: reusable icons, links, cards and background artwork.
+- `src/App.css`, `src/index.css`: layout, themes, animation and responsive styling.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The site includes light/dark themes, subtle animated backgrounds and reduced-motion support. Project links open in new tabs. Each resume link opens the bundled PDF in a new tab and requests a separate download; the browser's PDF and download settings may affect how it handles the two actions.

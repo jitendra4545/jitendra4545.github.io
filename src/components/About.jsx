@@ -1,31 +1,12 @@
-
-import { Box, Heading, SimpleGrid, Image, Text, Spacer } from '@chakra-ui/react'
-
+import React from 'react';
+import { profile, experience } from '../content';
+import { SectionHeading, ArchitecturePanel, Icon, Tags } from './PortfolioUI';
 
 function AboutMe() {
-    return (
-        <Box id='about' pt='7%' >
-            <Heading mb='5%' color='blue' transition='step-start' textAlign='left' as='h2' size='2xl'>About</Heading>
-            <SimpleGrid gap="30" columns={{ base: '1', md: '1', lg: '2' }}>
-                <Box>
-                    <Image borderRadius='50px' w='90%' src='https://previews.123rf.com/images/chagin/chagin1109/chagin110900024/10492929-business-people-in-an-office-environment.jpg' />
-                </Box>
-                <Box  >
-                    <Text mt='3%' w='100%' textAlign='left' lineHeight='30px' fontSize='2xl' color='grey' >
-                    A result-oriented full-stack web developer, passionate about developing user-friendly web applications using the MERN Stack, finds enjoyment in creating websites. With a keen interest in problem-solving and coming up with effective solutions.
-                    </Text>
-                    <Spacer />
-                    {/* <Text textAlign='left' mt='2%' lineHeight='30px' fontSize={{ base: '2xl', md: '2xl', lg: '2xl' }} color='grey' >
-                        I enjoy developing websites and a keen interest in solving problems and coming up with effective solutions.
-                    </Text>
-                    <Spacer />
-                    <Text textAlign='left' mt='2%' lineHeight='30px' fontSize={{ base: '2xl', md: '2xl', lg: '2xl' }} color='grey' >
-                        Eager to be a part of a team which gives me ability to learn and grow.
-                    </Text> */}
-                </Box>
-            </SimpleGrid>
-        </Box>
-    )
+  return <>
+    <section id="about" className="section shell about-section"><SectionHeading number="01" title="About me"/><div className="about-grid"><div className="about-text"><p>I’m a software developer from Cuttack, Odisha, with 3+ years of experience in backend and full stack development. Most of my work involves building APIs, managing data and taking features from requirements to deployment.</p><p>At Trifit, I work on sports performance and wellness products. I’ve built role-based workflows, wearable data integrations, background jobs and web dashboards, and handled deployments on AWS. I enjoy working on the backend and collaborating with frontend developers to deliver complete features.</p><div className="inline-location"><Icon name="pin" size={18}/>{profile.location}</div></div><ArchitecturePanel/></div></section>
+    <section id="experience" className="section band"><div className="shell"><SectionHeading number="02" title="Work experience"/><div className="timeline">{experience.map(job => <article className="experience-card" key={job.title}><div className="experience-meta"><span className="timeline-dot"/><span className="date">{job.dates}</span><span className="location"><Icon name="pin" size={15}/>{job.location}</span></div><div className="experience-body"><h3>{job.title}</h3><p className="company">{job.company}</p><p>{job.summary}</p><ul className="bullets">{job.highlights.map(text => <li key={text}>{text}</li>)}</ul><Tags items={job.stack}/></div></article>)}</div></div></section>
+  </>;
 }
 
-export default AboutMe
+export default AboutMe;
